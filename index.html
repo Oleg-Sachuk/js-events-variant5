@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Акордеон і змійка</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
+
+  <header class="site-header">
+    <h1>Акордеон і змійка</h1>
+    <p class="tagline">Vanilla JS — делегування подій, доступність, адаптивне верстання</p>
+  </header>
+
+  <main id="main-content" class="layout">
+    <section class="panel accordion-demo" aria-labelledby="accordion-heading">
+      <h2 id="accordion-heading">Акордеон</h2>
+      <p class="hint">Режим стосується лише зовнішнього акордеона. Внутрішній акордеон має власну поведінку.</p>
+
+      <fieldset class="mode-toggle" role="group" aria-label="Режим розгортання акордеона">
+        <legend>Режим зовнішнього акордеона</legend>
+        <label>
+          <input type="radio" name="accordion-mode" value="single" checked>
+          Один розділ (лише один відкритий)
+        </label>
+        <label>
+          <input type="radio" name="accordion-mode" value="multiple">
+          Кілька відкритих одночасно
+        </label>
+      </fieldset>
+
+      <div
+        id="demo-accordion"
+        class="accordion"
+        data-accordion
+        data-accordion-mode="single"
+        role="presentation"
+      >
+        <div class="accordion__item" data-accordion-item>
+          <h3 class="accordion__heading">
+            <button
+              type="button"
+              id="acc-btn-1"
+              class="accordion__trigger"
+              data-accordion-trigger
+              aria-expanded="false"
+              aria-controls="acc-panel-1"
+            >
+              <span class="accordion__trigger-text">Структура HTML</span>
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div
+            id="acc-panel-1"
+            class="accordion__panel"
+            role="region"
+            aria-labelledby="acc-btn-1"
+            aria-hidden="true"
+            inert
+          >
+            <div class="accordion__panel-inner">
+              <p>Семантичні області, підписані кнопки й підтримка клавіатури роблять цей шаблон зручним для всіх.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion__item" data-accordion-item>
+          <h3 class="accordion__heading">
+            <button
+              type="button"
+              id="acc-btn-2"
+              class="accordion__trigger"
+              data-accordion-trigger
+              aria-expanded="false"
+              aria-controls="acc-panel-2"
+            >
+              <span class="accordion__trigger-text">Вкладений акордеон</span>
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div
+            id="acc-panel-2"
+            class="accordion__panel"
+            role="region"
+            aria-labelledby="acc-btn-2"
+            aria-hidden="true"
+            inert
+          >
+            <div class="accordion__panel-inner">
+              <p>Внутрішні розділи незалежні; фокус клавіатури залишається в межах активного піддерева акордеона.</p>
+
+              <div
+                class="accordion accordion--nested"
+                data-accordion
+                data-accordion-mode="multiple"
+                role="presentation"
+              >
+                <div class="accordion__item" data-accordion-item>
+                  <h4 class="accordion__heading">
+                    <button
+                      type="button"
+                      id="acc-btn-2a"
+                      class="accordion__trigger"
+                      data-accordion-trigger
+                      aria-expanded="false"
+                      aria-controls="acc-panel-2a"
+                    >
+                      <span class="accordion__trigger-text">Деталі A</span>
+                      <span class="accordion__icon" aria-hidden="true"></span>
+                    </button>
+                  </h4>
+                  <div
+                    id="acc-panel-2a"
+                    class="accordion__panel"
+                    role="region"
+                    aria-labelledby="acc-btn-2a"
+                    aria-hidden="true"
+                    inert
+                  >
+                    <div class="accordion__panel-inner">
+                      <p>Вкладений вміст у режимі з кількома відкритими секціями.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion__item" data-accordion-item>
+                  <h4 class="accordion__heading">
+                    <button
+                      type="button"
+                      id="acc-btn-2b"
+                      class="accordion__trigger"
+                      data-accordion-trigger
+                      aria-expanded="false"
+                      aria-controls="acc-panel-2b"
+                    >
+                      <span class="accordion__trigger-text">Деталі B</span>
+                      <span class="accordion__icon" aria-hidden="true"></span>
+                    </button>
+                  </h4>
+                  <div
+                    id="acc-panel-2b"
+                    class="accordion__panel"
+                    role="region"
+                    aria-labelledby="acc-btn-2b"
+                    aria-hidden="true"
+                    inert
+                  >
+                    <div class="accordion__panel-inner">
+                      <p>Делегування подій однаково обробляє й динамічно додані акордеони.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion__item" data-accordion-item>
+          <h3 class="accordion__heading">
+            <button
+              type="button"
+              id="acc-btn-3"
+              class="accordion__trigger"
+              data-accordion-trigger
+              aria-expanded="false"
+              aria-controls="acc-panel-3"
+            >
+              <span class="accordion__trigger-text">Клавіатура</span>
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div
+            id="acc-panel-3"
+            class="accordion__panel"
+            role="region"
+            aria-labelledby="acc-btn-3"
+            aria-hidden="true"
+            inert
+          >
+            <div class="accordion__panel-inner">
+              <ul>
+                <li><kbd>Enter</kbd> / <kbd>Пробіл</kbd> — розгорнути або згорнути</li>
+                <li><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> — перехід між заголовками розділів у межах того самого акордеона</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel snake-demo" aria-labelledby="snake-heading">
+      <h2 id="snake-heading">Змійка</h2>
+      <p class="hint">Стрілки або WASD. <kbd>R</kbd> — перезапуск. Швидкість зростає разом із рахунком.</p>
+
+      <div class="snake-toolbar">
+        <div class="snake-stats" role="status" aria-live="polite" aria-atomic="true">
+          <span>Рахунок: <strong id="snake-score">0</strong></span>
+          <span>Рекорд: <strong id="snake-high">0</strong></span>
+          <span>Рівень: <strong id="snake-level">1</strong></span>
+        </div>
+        <div class="snake-actions">
+          <button type="button" id="snake-restart" class="btn">Перезапустити</button>
+          <button type="button" id="snake-pause" class="btn btn--secondary" aria-pressed="false">Пауза</button>
+        </div>
+      </div>
+
+      <div class="snake-canvas-wrap">
+        <canvas
+          id="snake-canvas"
+          width="600"
+          height="600"
+          role="img"
+          aria-label="Поле гри «Змійка». Керування стрілками або WASD."
+          tabindex="0"
+        ></canvas>
+        <div id="snake-overlay" class="snake-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="snake-over-title" aria-hidden="true">
+          <h3 id="snake-over-title">Кінець гри</h3>
+          <p id="snake-over-score"></p>
+          <p class="snake-overlay__hint">Натисніть <kbd>R</kbd> або скористайтеся «Перезапустити».</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>Зроблено з семантичного HTML та ES-модулів.</small>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
